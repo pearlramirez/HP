@@ -1,0 +1,706 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glean × HP — Powering the Future Ready Enterprise</title>
+<style>
+  :root{
+    --bg:#faf9f6;
+    --ink:#1d1d1f;
+    --mute:#6e6e73;
+    --line:#e5e5ea;
+    --accent:#0071e3;
+    --hp:#0096d6;
+    --hp-dark:#00447c;
+    --glean-1:#6366f1;
+    --glean-2:#a855f7;
+    --glean-3:#ec4899;
+    --soft:#f5f5f7;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;
+    background:var(--bg);color:var(--ink);
+    line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  /* ---------- Nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,249,246,.85);backdrop-filter:saturate(180%) blur(16px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1200px;margin:0 auto;padding:14px 28px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .brand{font-weight:600;letter-spacing:-.01em;font-size:15px}
+  .brand span{color:var(--hp)}
+  .nav-links{display:flex;gap:28px;font-size:13px;color:var(--mute)}
+  .nav-links a{color:inherit;text-decoration:none;transition:color .2s}
+  .nav-links a:hover{color:var(--ink)}
+  @media screen and (max-width:720px){.nav-links{display:none}}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    max-width:1200px;margin:0 auto;padding:96px 28px 64px;
+    position:relative;overflow:hidden;
+  }
+  .hero-orbs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35}
+  .orb-1{width:480px;height:480px;background:var(--glean-1);top:-120px;right:-80px;animation:float 14s ease-in-out infinite}
+  .orb-2{width:360px;height:360px;background:var(--hp);bottom:-100px;left:-60px;animation:float 18s ease-in-out infinite reverse}
+  .orb-3{width:280px;height:280px;background:var(--glean-3);top:40%;left:45%;opacity:.18;animation:float 22s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-30px)}}
+
+  .eyebrow{
+    display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--mute);margin-bottom:20px;font-weight:500;
+  }
+  .hero h1{
+    font-size:clamp(40px,6vw,68px);font-weight:600;letter-spacing:-.025em;
+    line-height:1.05;max-width:920px;margin-bottom:24px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    background:linear-gradient(90deg,var(--hp) 0%,var(--glean-1) 50%,var(--glean-3) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero-sub{font-size:20px;color:var(--mute);max-width:720px;line-height:1.5;margin-bottom:40px}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 22px;border-radius:980px;font-size:14px;font-weight:500;
+    text-decoration:none;transition:all .25s;cursor:pointer;border:none;
+  }
+  .btn-primary{background:var(--ink);color:#fff}
+  .btn-primary:hover{transform:translateY(-1px);background:#000}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn-ghost:hover{background:var(--soft)}
+
+  /* ---------- Section base ---------- */
+  section{max-width:1200px;margin:0 auto;padding:72px 28px}
+  .section-head{margin-bottom:48px;max-width:720px}
+  .section-label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--hp);font-weight:600;margin-bottom:12px}
+  .section-head h2{font-size:clamp(30px,4vw,44px);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin-bottom:16px}
+  .section-head p{color:var(--mute);font-size:17px}
+
+  /* ---------- HP Context Metric Cards ---------- */
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media screen and (max-width:900px){.metrics{grid-template-columns:repeat(2,1fr)}}
+  @media screen and (max-width:520px){.metrics{grid-template-columns:1fr}}
+  .metric{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:28px;transition:all .3s;position:relative;overflow:hidden;
+  }
+  .metric:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.06)}
+  .metric .big{
+    font-size:44px;font-weight:600;letter-spacing:-.02em;line-height:1;
+    background:linear-gradient(135deg,var(--hp) 0%,var(--hp-dark) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    margin-bottom:10px;
+  }
+  .metric .label{font-size:14px;color:var(--mute);line-height:1.4}
+  .metric::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--hp),var(--glean-1));
+    opacity:0;transition:opacity .3s;
+  }
+  .metric:hover::before{opacity:1}
+
+  /* ---------- Pillars ---------- */
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media screen and (max-width:900px){.pillars{grid-template-columns:1fr}}
+  .pillar{
+    background:var(--card);border:1px solid var(--line);border-radius:24px;
+    padding:36px;position:relative;overflow:hidden;transition:all .3s;
+  }
+  .pillar:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,.08)}
+  .pillar-icon{
+    width:48px;height:48px;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:20px;font-size:22px;
+  }
+  .p1 .pillar-icon{background:linear-gradient(135deg,#dbeafe,#bfdbfe);color:var(--hp-dark)}
+  .p2 .pillar-icon{background:linear-gradient(135deg,#ede9fe,#ddd6fe);color:#7c3aed}
+  .p3 .pillar-icon{background:linear-gradient(135deg,#fce7f3,#fbcfe8);color:#db2777}
+  .pillar h3{font-size:22px;font-weight:600;letter-spacing:-.01em;margin-bottom:12px}
+  .pillar p{color:var(--mute);font-size:15px;margin-bottom:16px}
+  .pillar ul{list-style:none;padding:0}
+  .pillar ul li{
+    font-size:14px;padding:8px 0;border-top:1px solid var(--line);color:var(--ink);
+    display:flex;gap:10px;align-items:flex-start;
+  }
+  .pillar ul li::before{content:"→";color:var(--hp);font-weight:600;flex-shrink:0}
+
+  /* ---------- Value Pyramid ---------- */
+  .pyramid{
+    background:linear-gradient(180deg,#ffffff 0%,#f5f5f7 100%);
+    border-radius:28px;padding:48px;border:1px solid var(--line);
+  }
+  .pyramid-row{
+    display:grid;grid-template-columns:160px 1fr;gap:24px;
+    padding:24px 0;border-bottom:1px solid var(--line);align-items:flex-start;
+  }
+  .pyramid-row:last-child{border-bottom:none}
+  .pyr-tag{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:6px 14px;border-radius:980px;font-size:12px;font-weight:600;
+    letter-spacing:.02em;background:var(--soft);color:var(--ink);
+    width:fit-content;
+  }
+  .pyr-tag .dot{width:8px;height:8px;border-radius:50%;background:var(--hp)}
+  .pyr-body h4{font-size:18px;font-weight:600;margin-bottom:8px;letter-spacing:-.01em}
+  .pyr-body p{color:var(--mute);font-size:15px;margin-bottom:10px}
+  .pyr-body .glean-angle{
+    background:linear-gradient(90deg,rgba(99,102,241,.06),rgba(236,72,153,.06));
+    border-left:3px solid var(--glean-1);
+    padding:12px 16px;border-radius:0 12px 12px 0;font-size:14px;color:var(--ink);
+    margin-top:10px;
+  }
+  .pyr-body .glean-angle strong{color:var(--glean-1)}
+  @media screen and (max-width:720px){
+    .pyramid{padding:28px}
+    .pyramid-row{grid-template-columns:1fr;gap:12px}
+  }
+
+  /* ---------- Customer Stories ---------- */
+  .stories{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media screen and (max-width:900px){.stories{grid-template-columns:1fr}}
+  .story{
+    background:var(--card);border-radius:24px;overflow:hidden;
+    border:1px solid var(--line);transition:all .3s;display:flex;flex-direction:column;
+  }
+  .story:hover{transform:translateY(-3px);box-shadow:0 16px 48px rgba(0,0,0,.08)}
+  .story-banner{
+    padding:32px;color:#fff;position:relative;overflow:hidden;
+  }
+  .story-dell{background:linear-gradient(135deg,#0078d4 0%,#003e7e 100%)}
+  .story-pure{background:linear-gradient(135deg,#fe5000 0%,#8b2500 100%)}
+  .story-banner::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at top right,rgba(255,255,255,.2),transparent 60%);
+    pointer-events:none;
+  }
+  .story-logo{font-size:28px;font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
+  .story-tag{font-size:13px;opacity:.9;letter-spacing:.02em}
+  .story-body{padding:28px;display:flex;flex-direction:column;gap:16px;flex:1}
+  .story-body h3{font-size:20px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+  .story-body p{color:var(--mute);font-size:15px}
+  .story-stats{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:auto;
+    padding-top:20px;border-top:1px solid var(--line);
+  }
+  .stat .n{font-size:24px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+  .stat .l{font-size:12px;color:var(--mute);margin-top:2px;line-height:1.3}
+  .quote{
+    font-style:italic;color:var(--ink);font-size:15px;line-height:1.5;
+    padding:14px 16px;background:var(--soft);border-radius:12px;
+  }
+  .quote-attr{font-size:12px;color:var(--mute);margin-top:6px;font-style:normal}
+
+  /* ---------- Use cases (tabs) ---------- */
+  .tabs{
+    display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px;
+    padding:6px;background:var(--soft);border-radius:14px;width:fit-content;
+  }
+  .tab{
+    border:none;background:transparent;padding:10px 18px;border-radius:10px;
+    font-size:14px;font-weight:500;color:var(--mute);cursor:pointer;transition:all .2s;
+    font-family:inherit;
+  }
+  .tab.active{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .tab:hover:not(.active){color:var(--ink)}
+  .use-case-panel{display:none;animation:fade .3s}
+  .use-case-panel.active{display:grid}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .use-grid{grid-template-columns:repeat(3,1fr);gap:16px}
+  @media screen and (max-width:900px){.use-grid{grid-template-columns:1fr}}
+  .uc-card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:22px;transition:all .25s;
+  }
+  .uc-card:hover{border-color:var(--glean-1);transform:translateY(-2px)}
+  .uc-card h4{font-size:15px;font-weight:600;margin-bottom:8px}
+  .uc-card p{font-size:14px;color:var(--mute);line-height:1.5}
+  .uc-card .chip{
+    display:inline-block;font-size:11px;padding:3px 10px;border-radius:980px;
+    background:var(--soft);color:var(--mute);margin-top:12px;font-weight:500;
+  }
+
+  /* ---------- Platform diagram ---------- */
+  .platform{
+    background:linear-gradient(135deg,#1d1d1f 0%,#2d2d30 100%);color:#fff;
+    border-radius:32px;padding:56px;position:relative;overflow:hidden;
+  }
+  .platform::before{
+    content:"";position:absolute;top:-100px;right:-100px;width:400px;height:400px;
+    background:radial-gradient(circle,rgba(99,102,241,.4),transparent 70%);
+  }
+  .platform h2{color:#fff;font-size:32px;font-weight:600;letter-spacing:-.02em;margin-bottom:12px;position:relative}
+  .platform .section-head p{color:rgba(255,255,255,.7);position:relative}
+  .stack{
+    display:grid;gap:12px;margin-top:40px;position:relative;
+  }
+  .stack-layer{
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+    border-radius:16px;padding:20px 24px;
+    display:grid;grid-template-columns:180px 1fr;gap:24px;align-items:center;
+    transition:all .25s;
+  }
+  .stack-layer:hover{background:rgba(255,255,255,.1);transform:translateX(4px)}
+  .stack-label{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#a5b4fc}
+  .stack-desc{font-size:14px;color:rgba(255,255,255,.85);line-height:1.5}
+  @media screen and (max-width:720px){
+    .platform{padding:32px}
+    .stack-layer{grid-template-columns:1fr;gap:4px}
+  }
+
+  /* ---------- Security ---------- */
+  .security{
+    display:grid;grid-template-columns:1fr 1fr;gap:24px;
+    background:var(--card);border:1px solid var(--line);border-radius:24px;padding:40px;
+  }
+  @media screen and (max-width:720px){.security{grid-template-columns:1fr;padding:24px}}
+  .sec-item{display:flex;gap:14px;align-items:flex-start}
+  .sec-icon{
+    flex-shrink:0;width:36px;height:36px;border-radius:10px;
+    background:linear-gradient(135deg,#dcfce7,#bbf7d0);color:#15803d;
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;
+  }
+  .sec-item h4{font-size:15px;font-weight:600;margin-bottom:4px}
+  .sec-item p{font-size:13px;color:var(--mute);line-height:1.5}
+
+  /* ---------- CTA ---------- */
+  .cta-block{
+    text-align:center;padding:80px 28px;
+    background:linear-gradient(135deg,#f0f4ff 0%,#fef3ff 100%);
+    border-radius:32px;margin-top:40px;
+  }
+  .cta-block h2{font-size:clamp(28px,4vw,40px);font-weight:600;letter-spacing:-.02em;margin-bottom:12px}
+  .cta-block p{color:var(--mute);font-size:17px;margin-bottom:28px;max-width:580px;margin-left:auto;margin-right:auto}
+
+  /* ---------- Footer ---------- */
+  footer{
+    border-top:1px solid var(--line);margin-top:80px;padding:32px 28px;
+    max-width:1200px;margin-left:auto;margin-right:auto;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
+    font-size:13px;color:var(--mute);
+  }
+  .hp-note{font-size:12px;color:var(--mute);margin-top:10px;font-style:italic}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="brand">Glean <span>×</span> HP</div>
+    <div class="nav-links">
+      <a href="#context">Context</a>
+      <a href="#fit">Where Glean Fits</a>
+      <a href="#value">Value Map</a>
+      <a href="#proof">Proof</a>
+      <a href="#platform">Platform</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="eyebrow">Work AI for HP Inc.</div>
+  <h1>The knowledge layer behind HP's <em>Future Ready</em> AI agenda.</h1>
+  <p class="hero-sub">
+    HP is executing one of the most ambitious AI-driven transformations in enterprise tech — building on the completed Future Ready plan and now targeting ~$1B in new AI-driven run-rate savings by FY28, a company-wide AI adoption initiative, and a race to lead the AI PC refresh cycle. Glean is the system of context that makes that transformation actually land — grounding every AI agent, assistant, and workflow in HP's real institutional knowledge.
+  </p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="#fit">See how Glean fits →</a>
+    <a class="btn btn-ghost" href="#proof">Customer proof</a>
+  </div>
+</header>
+
+<!-- HP CONTEXT -->
+<section id="context">
+  <div class="section-head">
+    <div class="section-label">HP Inc. — The Moment</div>
+    <h2>A pivotal moment for HP's AI-first transformation.</h2>
+    <p>HP's FY26 plan ties margin, productivity, and customer experience outcomes directly to AI adoption. These are the numbers the board, investors, and business unit leaders are tracking.</p>
+  </div>
+  <div class="metrics">
+    <div class="metric">
+      <div class="big">$1B</div>
+      <div class="label">Gross run-rate savings targeted by HP's new AI-driven plan by the end of FY28.</div>
+    </div>
+    <div class="metric">
+      <div class="big">$650M</div>
+      <div class="label">Total restructuring &amp; other charges tied to the AI plan — ~$250M expected in FY26.</div>
+    </div>
+    <div class="metric">
+      <div class="big">4–6K</div>
+      <div class="label">Roles reshaped through AI-driven restructuring by the end of FY28.</div>
+    </div>
+    <div class="metric">
+      <div class="big">30%+</div>
+      <div class="label">AI PC share of HP shipments in Q4 FY25 — powering the Future of Work narrative.</div>
+    </div>
+  </div>
+  <p class="hp-note">Source: HP Inc. Q4 FY25 earnings release and 8-K filing (Nov 25, 2025).</p>
+</section>
+
+<!-- WHERE GLEAN FITS -->
+<section id="fit">
+  <div class="section-head">
+    <div class="section-label">Where Glean Fits</div>
+    <h2>Three pressure points Glean solves for HP.</h2>
+    <p>HP's AI story is compelling externally, but internally the institutional knowledge lives across 100+ sites and systems — SharePoint, Slack, Jira, Confluence, Salesforce, Teams, ServiceNow, and more. Glean is the unified knowledge layer that lets AI actually work on top of that reality.</p>
+  </div>
+  <div class="pillars">
+    <div class="pillar p1">
+      <div class="pillar-icon">◎</div>
+      <h3>Make the AI ROI story measurable</h3>
+      <p>Every dollar of the productivity program needs a defensible measurement. Glean lets HP extract more output per employee during deliberate workforce compression.</p>
+      <ul>
+        <li>Time saved per user, measured and benchmarked</li>
+        <li>Employee-level adoption and satisfaction data</li>
+        <li>Credibility: HP walking the talk as an AI company</li>
+      </ul>
+    </div>
+    <div class="pillar p2">
+      <div class="pillar-icon">◈</div>
+      <h3>Win the AI PC enterprise refresh cycle</h3>
+      <p>The BU leaders who win this refresh cycle will be those whose GTM teams can surface competitive intel, product specs, and deal context instantly — without toggling through 10+ tools.</p>
+      <ul>
+        <li>Sales enablement grounded in HP's real content</li>
+        <li>Competitive and pricing context in seconds</li>
+        <li>Faster ramp for sellers and partners</li>
+      </ul>
+    </div>
+    <div class="pillar p3">
+      <div class="pillar-icon">◉</div>
+      <h3>Make every AI initiative actually land</h3>
+      <p>The AI productivity program, OpenAI agent pilot, supply-chain automation, M&A integration — all generate knowledge sprawl. Glean eliminates the silos between workstreams.</p>
+      <ul>
+        <li>Grounded context for every agent HP builds</li>
+        <li>Faster M&A diligence and integration</li>
+        <li>Cross-functional visibility without tool sprawl</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE PYRAMID -->
+<section id="value">
+  <div class="section-head">
+    <div class="section-label">Business Value Map</div>
+    <h2>What matters at every level of HP.</h2>
+    <p>From corporate objectives down to the IT architecture, Glean connects to the outcomes each stakeholder is measured on.</p>
+  </div>
+  <div class="pyramid">
+    <div class="pyramid-row">
+      <div class="pyr-tag"><span class="dot"></span>Corporate</div>
+      <div class="pyr-body">
+        <h4>EBITDA, EPS, and margin expansion funded by structural savings</h4>
+        <p>C-suite is under pressure to prove AI-first transformation yields real margin expansion — not just product innovation.</p>
+        <div class="glean-angle"><strong>Glean's angle:</strong> Makes the AI productivity ROI story measurable at the employee level, protecting margin without sacrificing execution velocity.</div>
+      </div>
+    </div>
+    <div class="pyramid-row">
+      <div class="pyr-tag"><span class="dot"></span>Strategy</div>
+      <div class="pyr-body">
+        <h4>Win the AI PC refresh and the Future of Work narrative</h4>
+        <p>Personal Systems grew 8% in Q4 FY25 on Windows 11 + AI PC adoption, with AI PCs doubling revenue year-over-year. BU leaders are measured on wallet share and cost-to-serve.</p>
+        <div class="glean-angle"><strong>Glean's angle:</strong> Compresses time-to-insight for sales, product, and strategy teams — directly improving wallet-share capture velocity.</div>
+      </div>
+    </div>
+    <div class="pyramid-row">
+      <div class="pyr-tag"><span class="dot"></span>Initiatives</div>
+      <div class="pyr-body">
+        <h4>$1B AI productivity plan · OpenAI agent pilot · Supply-chain automation</h4>
+        <p>Each initiative generates enormous documentation and cross-functional dependencies. Owners are measured on ROI vs. business case.</p>
+        <div class="glean-angle"><strong>Glean's angle:</strong> Reduces initiative drag — cutting ramp time, eliminating silos, and enabling agents grounded in HP's proprietary knowledge.</div>
+      </div>
+    </div>
+    <div class="pyramid-row">
+      <div class="pyr-tag"><span class="dot"></span>Functions</div>
+      <div class="pyr-body">
+        <h4>100+ sites and tools fragment knowledge today</h4>
+        <p>Slower ramp, slower diligence, slower ticket deflection, slower launches — every function feels the drag of knowledge sprawl.</p>
+        <div class="glean-angle"><strong>Glean's angle:</strong> One permission-aware AI layer across GTM, M&A, engineering, and IT — working alongside Microsoft 365, Google Workspace, ServiceNow, Salesforce, and every other system HP runs on.</div>
+      </div>
+    </div>
+    <div class="pyramid-row">
+      <div class="pyr-tag"><span class="dot"></span>IT &amp; Security</div>
+      <div class="pyr-body">
+        <h4>Zero-trust bar: strict permissions, vendor scrutiny, deployment flexibility</h4>
+        <p>HP's cyber bar is high. Any AI layer must respect source-of-truth permissions and pass enterprise-grade review.</p>
+        <div class="glean-angle"><strong>Glean's angle:</strong> Native permission inheritance, 100+ connectors, model flexibility, F100-scale deployments, hybrid/self-hosted options.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section>
+  <div class="section-head">
+    <div class="section-label">Use Cases at HP</div>
+    <h2>Where HP teams feel the impact — on day one.</h2>
+    <p>Explore the highest-leverage use cases across HP's most strategic functions. Every one of these is grounded in HP's real content, with permissions respected.</p>
+  </div>
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="gtm">GTM &amp; Sales</button>
+    <button class="tab" data-tab="eng">Engineering &amp; PS</button>
+    <button class="tab" data-tab="ma">M&amp;A / Corp Dev</button>
+    <button class="tab" data-tab="it">IT &amp; Operations</button>
+  </div>
+
+  <div class="use-case-panel use-grid active" id="gtm">
+    <div class="uc-card">
+      <h4>AI PC deal acceleration</h4>
+      <p>Sellers ask one question and get the right pitch, pricing, and competitive positioning against major PC and OEM competitors — in seconds.</p>
+      <span class="chip">Sales · Commercial</span>
+    </div>
+    <div class="uc-card">
+      <h4>Cross-sell to services &amp; subscriptions</h4>
+      <p>Unified view of HP's AI offers, contract terms, and renewal history to help GTM teams shift toward recurring revenue.</p>
+      <span class="chip">Chief Customer Office</span>
+    </div>
+    <div class="uc-card">
+      <h4>Regional sales playbooks</h4>
+      <p>Instant access to SKU pricing, deal visibility, and analytics across every GTM system — tailored by region.</p>
+      <span class="chip">Global Commercial</span>
+    </div>
+  </div>
+
+  <div class="use-case-panel use-grid" id="eng">
+    <div class="uc-card">
+      <h4>AI Experiences for PS</h4>
+      <p>Knowledge management and information retrieval for PC software PMs, architects, and engineers building HP's AI experiences.</p>
+      <span class="chip">Personal Systems</span>
+    </div>
+    <div class="uc-card">
+      <h4>Agentic coding &amp; code context</h4>
+      <p>Grounded context for in-house coding agents across HP's engineering stack — fewer tool hops in the dev loop, faster time-to-merge.</p>
+      <span class="chip">PS Software</span>
+    </div>
+    <div class="uc-card">
+      <h4>Technology strategy synthesis</h4>
+      <p>Synthesize key insights across broad data sets — SW rollout, ISV platform architecture, roadmap trade-offs.</p>
+      <span class="chip">TIO / Architecture</span>
+    </div>
+  </div>
+
+  <div class="use-case-panel use-grid" id="ma">
+    <div class="uc-card">
+      <h4>Due diligence &amp; data-room search</h4>
+      <p>25+ acquisitions of institutional knowledge. Glean lets integration leads find the right playbook in seconds, not days.</p>
+      <span class="chip">Corp Dev</span>
+    </div>
+    <div class="uc-card">
+      <h4>Onboarding acquired employees</h4>
+      <p>New hires from acquisitions get instant access to company knowledge on day one — not week four.</p>
+      <span class="chip">M&amp;A Integration</span>
+    </div>
+    <div class="uc-card">
+      <h4>Lessons-learned playbooks</h4>
+      <p>Every integration gets smarter. Playbooks and precedent research become searchable, not lost in shared drives.</p>
+      <span class="chip">Strategy &amp; Ops</span>
+    </div>
+  </div>
+
+  <div class="use-case-panel use-grid" id="it">
+    <div class="uc-card">
+      <h4>ServiceNow CMDB &amp; ticket deflection</h4>
+      <p>Reduce manual CMDB and vulnerability-management overhead, deflect repetitive tickets to self-serve answers.</p>
+      <span class="chip">Enterprise Mobility</span>
+    </div>
+    <div class="uc-card">
+      <h4>MarTech AI layer</h4>
+      <p>Horizontal AI/search layer across the marketing stack — automate research, content, and campaign workflows.</p>
+      <span class="chip">Marketing Technology</span>
+    </div>
+    <div class="uc-card">
+      <h4>Secure, governed AI rollout</h4>
+      <p>Permission inheritance, Splunk audit logs, data-handling controls — approved under HP's zero-trust review.</p>
+      <span class="chip">Cyber · IT</span>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMER PROOF -->
+<section id="proof">
+  <div class="section-head">
+    <div class="section-label">Customer Proof</div>
+    <h2>Enterprises like HP are already running on Glean.</h2>
+    <p>Two stories that mirror HP's situation most closely — a Fortune 100 technology company that rolled Glean out to tens of thousands of sellers, and a global enterprise hardware company seeing measurable employee-satisfaction lift.</p>
+  </div>
+  <div class="stories">
+    <div class="story">
+      <div class="story-banner story-dell">
+        <div class="story-logo">Global Tech Hardware Leader</div>
+        <div class="story-tag">130,000+ employees · Fortune 100 tech &amp; services</div>
+      </div>
+      <div class="story-body">
+        <h3>A sales assistant — powered by Glean — became the front door for 20,000 sellers.</h3>
+        <p>Sellers at this Fortune 100 tech hardware company were losing ~30% of their time searching across web properties, SharePoint, competitive intel, Salesforce, Teams, AEM, and custom systems for the right pitch, pricing, and competitive context. After multiple in-house builds on legacy enterprise AI platforms fell short, they turned to Glean.</p>
+        <div class="quote">
+          "The platform has revolutionized how our sales team operates… We're saving thousands of hours per week. We looked at all the major players, and Glean just blew them away from a user experience standpoint."
+          <div class="quote-attr">SVP, Product Marketing &amp; AI · Global tech hardware leader</div>
+        </div>
+        <p>Rolled out in 30 days to 20K sellers ahead of their global sales kickoff. Now a cornerstone of the company's global GTM modernization and AI transformation — with expansion underway into Customer Support, HR, and Engineering.</p>
+        <div class="story-stats">
+          <div class="stat"><div class="n">20K</div><div class="l">sellers live in 30 days</div></div>
+          <div class="stat"><div class="n">~62K</div><div class="l">hours saved (8 wks, one agent)</div></div>
+          <div class="stat"><div class="n">86%</div><div class="l">weekly active adoption</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="story">
+      <div class="story-banner story-pure">
+        <div class="story-logo">Pure Storage</div>
+        <div class="story-tag">Enterprise hardware · Global employee base</div>
+      </div>
+      <div class="story-body">
+        <h3>+39-point lift in employee onboarding satisfaction across the enterprise.</h3>
+        <p>Like HP, Pure Storage runs a distributed, technical workforce across support, solutions engineering, legal, and content teams. Remote work made it nearly impossible to tap a colleague's shoulder for critical information. They rolled out Glean across the enterprise.</p>
+        <div class="quote">
+          "Glean has been the most valuable tool we've had in the entire 5 and a half years I've been working here — it makes me more efficient every single day."
+          <div class="quote-attr">Andrew Miller · Lead Principal Technologist, Pure Storage</div>
+        </div>
+        <p>Every department between Support, Legal &amp; Compliance, and Comms saw measurable efficiency gains in under a year. Knowledge workers deploy custom GenAI apps on top of Glean in under 5 minutes.</p>
+        <div class="story-stats">
+          <div class="stat"><div class="n">+39</div><div class="l">pt onboarding satisfaction</div></div>
+          <div class="stat"><div class="n">1–5%</div><div class="l">dept efficiency (&lt;1 yr)</div></div>
+          <div class="stat"><div class="n">&lt;5min</div><div class="l">to deploy custom GenAI apps</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORM -->
+<section id="platform">
+  <div class="platform">
+    <div class="section-head">
+      <div class="section-label" style="color:#a5b4fc">The Glean Work AI Platform</div>
+      <h2>Not another chatbot — the system of context for every AI initiative.</h2>
+      <p>Glean is the horizontal layer that grounds every agent, assistant, and workflow in your real company knowledge — with permissions, governance, and model flexibility built in.</p>
+    </div>
+    <div class="stack">
+      <div class="stack-layer">
+        <div class="stack-label">Agents</div>
+        <div class="stack-desc">HP-built agents for sales, support, engineering, M&amp;A — grounded in HP's institutional knowledge, deployed in minutes.</div>
+      </div>
+      <div class="stack-layer">
+        <div class="stack-label">Assistant &amp; Search</div>
+        <div class="stack-desc">Conversational answers across every system. The 360° view sellers, engineers, and ops leaders need — in seconds.</div>
+      </div>
+      <div class="stack-layer">
+        <div class="stack-label">System of Context</div>
+        <div class="stack-desc">Enterprise Graph + Personal Graph + Hybrid Search. The unified understanding of people, content, and activity at HP.</div>
+      </div>
+      <div class="stack-layer">
+        <div class="stack-label">Connectors &amp; Actions</div>
+        <div class="stack-desc">100+ connectors: SharePoint, Jira, Confluence, Salesforce, Teams, Slack, ServiceNow, GitHub, Google Workspace, Dynamics, and more.</div>
+      </div>
+      <div class="stack-layer">
+        <div class="stack-label">Model Hub</div>
+        <div class="stack-desc">Model-agnostic. OpenAI, Anthropic, Google, Meta, and any LLMs your security team approves. Swap as the landscape evolves.</div>
+      </div>
+      <div class="stack-layer">
+        <div class="stack-label">Glean Protect</div>
+        <div class="stack-desc">Enterprise security, audit, DLP, and governance. Permission inheritance honored natively from every source.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECURITY -->
+<section>
+  <div class="section-head">
+    <div class="section-label">Built for Zero-Trust Enterprise</div>
+    <h2>Engineered for HP's cyber bar.</h2>
+    <p>HP's security team holds vendors to a high standard. Glean is deployed at scale across the Fortune 100 — with the controls, audit trails, and deployment options enterprise cyber and architecture teams expect.</p>
+  </div>
+  <div class="security">
+    <div class="sec-item">
+      <div class="sec-icon">✓</div>
+      <div><h4>Permission inheritance</h4><p>Glean never breaks your permission model. If a user can't see a doc in SharePoint, they can't see it in Glean.</p></div>
+    </div>
+    <div class="sec-item">
+      <div class="sec-icon">✓</div>
+      <div><h4>Deployment flexibility</h4><p>Glean-hosted SaaS, self-hosted in your VPC, or hybrid — to match HP's on-prem and cloud posture.</p></div>
+    </div>
+    <div class="sec-item">
+      <div class="sec-icon">✓</div>
+      <div><h4>Audit &amp; observability</h4><p>Splunk-compatible audit logs, person-and-data mapping, DLP integrations. Security teams see everything.</p></div>
+    </div>
+    <div class="sec-item">
+      <div class="sec-icon">✓</div>
+      <div><h4>F100 scale, proven</h4><p>Running at Fortune 100 scale today across 100,000+ seat deployments in tech, telecom, financial services, and industrials.</p></div>
+    </div>
+    <div class="sec-item">
+      <div class="sec-icon">✓</div>
+      <div><h4>Model flexibility</h4><p>BYO-model, enterprise-approved LLMs, or Glean's Model Hub. No vendor lock-in at the reasoning layer.</p></div>
+    </div>
+    <div class="sec-item">
+      <div class="sec-icon">✓</div>
+      <div><h4>Label-aware exclusions</h4><p>Exclude documents tagged "restricted" or "confidential" — governance your compliance team can trust.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section>
+  <div class="cta-block">
+    <h2>Let's find the first use case worth building.</h2>
+    <p>HP's Future Ready transformation is a once-in-a-decade moment. Glean is the knowledge infrastructure that makes it land — and a conversation is the best way to explore where the highest-leverage first use case sits inside HP.</p>
+    <div class="hero-cta" style="justify-content:center">
+      <a class="btn btn-primary" href="https://www.glean.com/get-a-demo" target="_blank" rel="noopener">Request a working session →</a>
+      <a class="btn btn-ghost" href="https://www.glean.com/resources/customer-stories" target="_blank" rel="noopener">Explore more customer stories</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 Glean Technologies, Inc. · Prepared for HP Inc.</div>
+  <div>Work AI that works.</div>
+</footer>
+
+<script>
+  // Tab switching
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.use-case-panel');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Soft reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('section, .metric, .pillar, .story, .uc-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(12px)';
+    el.style.transition = 'opacity .6s ease, transform .6s ease';
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
